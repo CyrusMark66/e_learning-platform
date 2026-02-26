@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Certificate Verification</h2>
+    <div class="card p-4">
+        <p><strong>Student:</strong> {{ certificate.result.student.get_full_name|default:certificate.result.student.username }}</p>
+        <p><strong>Course:</strong> {{ certificate.result.course.title }}</p>
+        <p><strong>Grade:</strong> {{ certificate.result.grade }}</p>
+        <p><strong>Awarded On:</strong> {{ certificate.awarded_on|date:"M d, Y H:i" }}</p>
+        <p><strong>Verification Code:</strong> {{ certificate.verification_code }}</p>
+        <p><a href="{{ certificate.pdf_file.url }}">Download PDF</a></p>
+    </div>
+</div>
+{% endblock %}

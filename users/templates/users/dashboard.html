@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+    <h2>Welcome, {{ user.username }}</h2>
+    <p>Role: <strong>{{ profile.role }}</strong></p>
+
+    {% if profile.role == 'teacher' %}
+        <a href="{% url 'create_course' %}" class="btn btn-primary mt-3">➕ Create New Course</a>
+        <h3 class="mt-4">Your Courses</h3>
+        <ul class="list-group col-md-6 mx-auto">
+            {% for course in courses %}
+                <li class="list-group-item">{{ course.title }} ({{ course.language.name }})</li>
+            {% empty %}
+                <li class="list-group-item text-muted">No courses yet</li>
+            {% endfor %}
+        </ul>
+    {% elif profile.role == 'student' %}
+        <a href="{% url 'course_list' %}" class="btn btn-outline-primary mt-3">📘 Browse Courses</a>
+        <h3 class="mt-4">Your Enrolled Courses</h3>
+        <ul class="list-group col-md-6 mx-auto">
+            {% for c in enrolled_courses %}
+                <li class="list-group-item">{{ c.course.title }} by {{ c.teacher.user.username }}</li>
+            {% empty %}
+                <li class="list-group-item text-muted">You have not enrolled yet</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+{% endblock %}

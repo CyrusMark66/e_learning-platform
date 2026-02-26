@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load custom_tags %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">My Exams</h2>
+
+    {% if exams %}
+        {% for exam in exams %}
+            <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+
+                    <h4>{{ exam.title }}</h4>
+                    <p>{{ exam.description }}</p>
+
+                    <p>
+                        <strong>Course:</strong> {{ exam.course.title }} <br>
+                        <strong>Total Marks:</strong> {{ exam.total_marks }} <br>
+                        <strong>Duration:</strong> {{ exam.duration_minutes }} min <br>
+                        <strong>Starts:</strong>
+                        {% if exam.start_time %}
+                            {{ exam.start_time|date:"M d, Y, P" }}
+                        {% else %}
+                            Available anytime
+                        {% endif %}
+                    </p>
+
+                    <hr>
+
+                    
+                    {% if submissions|get_item:exam.id %}
+                        <span class="badge bg-success">✔ Submitted</span>
+
+                    {% else %}
+
+                      
+                        {% if not exam.has_started %}
+                            <span class="badge bg-warning text-dark">Not started yet</span>
+
+                       
+                        {% elif exam.has_ended %}
+                            <span class="badge bg-danger">Missed Exam</span>
+
+                        
+                        {% else %}
+                            <a href="{% url 'take_exam' exam.id %}" class="btn btn-primary">
+                                Start Exam
+                            </a>
+                        {% endif %}
+
+                    {% endif %}
+
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No exams assigned yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

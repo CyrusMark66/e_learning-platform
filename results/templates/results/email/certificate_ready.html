@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <body>
+    <p>Hi {{ result.student.get_full_name|default:result.student.username }},</p>
+
+    <p>Congratulations — your certificate for <strong>{{ result.course.title }}</strong> has been awarded by {{ result.course.teacher.get_full_name|default:result.course.teacher.username }}.</p>
+
+    <p>You can download your certificate here: <a href="{{ site_url }}{{ certificate.pdf_file.url }}">Download Certificate</a></p>
+
+    <p>Or verify it using this link: <a href="{{ site_url }}/results/verify/{{ certificate.verification_code }}">Verify Certificate</a></p>
+
+    <p>Best,<br/>E-Learning Platform</p>
+  </body>
+</html>

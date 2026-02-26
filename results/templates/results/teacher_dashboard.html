@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Certificate Dashboard</h2>
+    <p>Students eligible for certificates:</p>
+
+    {% if eligible_results %}
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Student</th>
+                    <th>Course</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                    <th>Eligible</th>
+                    <th>Award Certificate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for result in eligible_results %}
+                    <tr>
+                        <td>{{ result.student.get_full_name|default:result.student.username }}</td>
+                        <td>{{ result.course.title }}</td>
+                        <td>{{ result.total_score }}%</td>
+                        <td>{{ result.grade }}</td>
+                        <td>
+                            {% if result.total_score >= 50 %}
+                                <span class="badge bg-success">Yes</span>
+                            {% else %}
+                                <span class="badge bg-danger">No</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if not result.teacher_awarded %}
+                                <a href="{% url 'results:award_certificate' result.id %}"
+                                   class="btn btn-primary btn-sm">
+                                    Award Now
+                                </a>
+                            {% else %}
+                                <span class="badge bg-info">Already Awarded</span>
+                                {% if result.certificate_file %}
+                                    <a href="{{ result.certificate_file.url }}" class="btn btn-success btn-sm">Download</a>
+                                {% endif %}
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No students eligible yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

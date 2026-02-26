@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Add Questions for {{ exam.title }}</h2>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn btn-success" type="submit">Add Question</button>
+  <a href="{% url 'teacher_course_exams' exam.course.id %}" class="btn btn-primary">Finish / View Course Exams</a>
+</form>
+
+<h3 class="mt-4">Existing Questions</h3>
+<ul>
+  {% for question in questions %}
+    <li>{{ question.text }} - {{ question.marks }} pts</li>
+  {% empty %}
+    <li>No questions yet.</li>
+  {% endfor %}
+</ul>
+
+<!-- ✅ Finish Exam Button -->
+<a href="{% url 'teacher_course_exams' exam.course.id %}" class="btn btn-primary mt-3">
+    ✅ Finish Exam
+</a>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>My Exams</h2>
+
+{% if courses %}
+    {% for course in courses %}
+        <div class="course-exams mb-4">
+            <h3>{{ course.title }}</h3>
+            <a href="{% url 'teacher_create_exam' course.id %}" class="btn btn-success mb-2">+ Create New Exam</a>
+            
+            <ul>
+                {% for exam in exams %}
+                    {% if exam.course.id == course.id %}
+                        <li>
+                            <strong>{{ exam.title }}</strong> ({{ exam.exam_type }}) - Total Marks: {{ exam.total_marks }}
+                            <a href="{% url 'add_questions' exam.id %}">Add Questions</a> |
+                            <a href="{% url 'view_submissions' exam.id %}">View Submissions</a>
+                        </li>
+                    {% endif %}
+                {% empty %}
+                    <li>No exams created for this course yet.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>You haven’t created any courses yet.</p>
+{% endif %}
+
+{% endblock %}

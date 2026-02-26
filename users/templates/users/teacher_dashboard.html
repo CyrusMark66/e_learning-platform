@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Welcome, {{ user.username }}</h2>
+            <p class="text-muted">Role: {{ profile.role|title }}</p>
+        </div>
+        <a href="{% url 'create_course' %}" class="btn btn-primary">➕ Create New Course</a>
+    </div>
+
+    <!-- Courses Created by Teacher -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0">Your Courses</h5>
+        </div>
+        <div class="card-body">
+            {% if courses %}
+                <ul class="list-group">
+                    {% for course in courses %}
+                        <li class="list-group-item mb-3">
+                            <h5>{{ course.title }}</h5>
+                            <p>{{ course.description }}</p>
+                            <p>
+                                <strong>Language:</strong> {{ course.language.name }}<br>
+                                <strong>Teacher:</strong> {{ course.teacher.profile.name|default:course.teacher.username }}<br>
+                                <strong>Level:</strong> {{ course.get_level_display }}<br>
+                                <strong>Duration:</strong> {{ course.duration }} weeks<br>
+                                <strong>Price:</strong> ${{ course.price }}
+                            </p>
+
+                            <!-- Enrolled Students -->
+                            {% if course.enrollments.all %}
+                                <p><strong>Enrolled Students:</strong></p>
+                                <ul class="list-group list-group-flush">
+                                    {% for enrollment in course.enrollments.all %}
+                                        <li class="list-group-item">{{ enrollment.student.username }}</li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <p class="text-muted">No students enrolled yet.</p>
+                            {% endif %}
+
+                            <!-- Exam Management Links -->
+                            <div class="mt-3">
+                                <a href="{% url 'create_exam' course.id %}" class="btn btn-primary btn-sm">➕ Create Exam</a>
+                                <a href="{% url 'teacher_course_exams' course.id %}" class="btn btn-secondary btn-sm">📄 View Exams</a>
+                            </div>
+
+                            <!-- Lesson Management Links -->
+                            <div class="mt-3">
+                                <a href="{% url 'add_lesson' %}" class="btn btn-outline-primary btn-sm">➕ Add Lesson</a>
+                                <a href="{% url 'add_material' %}" class="btn btn-outline-secondary btn-sm">📂 Add Material</a>
+                                <a href="{% url 'add_announcement' %}" class="btn btn-outline-info btn-sm">📢 Add Announcement</a>
+                                <a href="{% url 'teacher_lessons' %}" class="btn btn-outline-success btn-sm">📚 View Lessons</a>
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="text-muted">You haven’t created any courses yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="text-end">
+        <a href="{% url 'users:logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center text-muted mt-5">
+        &copy; 2025 E-Learning Platform | Built with Django
+    </footer>
+
+</div>
+{% endblock %}

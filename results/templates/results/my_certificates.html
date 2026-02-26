@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2 class="mb-4">My Certificates</h2>
+
+{% if certificates %}
+    <div class="row">
+        {% for cert in certificates %}
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ cert.result.course.title }}</h5>
+                        <p class="card-text">
+                            Awarded on: {{ cert.result.date_completed|date:"F j, Y" }}
+                        </p>
+                        <a href="{{ cert.pdf_file.url }}" target="_blank" class="btn btn-primary btn-sm">
+                            View Certificate PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>You have not received any certificates yet.</p>
+{% endif %}
+
+{% endblock %}

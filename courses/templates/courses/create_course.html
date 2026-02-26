@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 col-md-6 mx-auto">
+    <h2 class="text-center mb-3">Create New Course</h2>
+    <form method="post">{% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success w-100 mt-2">Save Course</button>
+    </form>
+    <div class="text-center mt-3">
+        <a href="{% url 'users:dashboard' %}" class="btn btn-outline-secondary">⬅ Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

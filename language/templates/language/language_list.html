@@ -1,0 +1,8 @@
+<h2>Languages</h2>
+<ul>
+  {% for lang in languages %}
+    <li>{{ lang.name }}</li>
+  {% empty %}
+    <li>No languages available</li>
+  {% endfor %}
+</ul>

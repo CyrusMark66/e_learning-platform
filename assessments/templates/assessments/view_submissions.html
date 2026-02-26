@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Submissions for {{ exam.title }}</h2>
+
+{% if submissions %}
+    <ul>
+    {% for submission in submissions %}
+        <li>
+            {{ submission.student.username }} - Marks: {{ submission.marks_obtained }}
+        </li>
+    {% endfor %}
+    </ul>
+{% else %}
+    <p>No submissions yet.</p>
+{% endif %}
+
+<a href="{% url 'teacher_course_exams' exam.course.id %}">Back to Exams</a>
+{% endblock %}

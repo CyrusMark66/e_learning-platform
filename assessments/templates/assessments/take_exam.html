@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+  <h2>{{ exam.title }}</h2>
+  <p>{{ exam.description }}</p>
+
+  <!-- Time left -->
+  {% if time_left_seconds %}
+    <div id="timer" class="alert alert-warning">Time left: <span id="time">calculating...</span></div>
+  {% endif %}
+
+  <form id="exam-form" method="post">
+    {% csrf_token %}
+    {% for q in questions %}
+      <div class="card mb-3">
+        <div class="card-header">Q{{ forloop.counter }} ({{ q.marks }} pts)</div>
+        <div class="card-body">
+          <p>{{ q.text }}</p>
+          {% if exam.exam_type == 'MCQ' %}
+            <div>
+              <div><label><input type="radio" name="{{ q.id }}" value="A"> A. {{ q.option_a }}</label></div>
+              <div><label><input type="radio" name="{{ q.id }}" value="B"> B. {{ q.option_b }}</label></div>
+              <div><label><input type="radio" name="{{ q.id }}" value="C"> C. {{ q.option_c }}</label></div>
+              <div><label><input type="radio" name="{{ q.id }}" value="D"> D. {{ q.option_d }}</label></div>
+            </div>
+          {% else %}
+            <textarea name="{{ q.id }}" rows="6" class="form-control"></textarea>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-success">Submit Exam</button>
+  </form>
+</div>
+
+{% if time_left_seconds %}
+<script>
+  // countdown in seconds from server
+  let timeLeft = {{ time_left_seconds|default:"null" }};
+  function formatTime(s){
+    const m = Math.floor(s/60), sec = s%60;
+    return `${m}:${sec.toString().padStart(2,'0')}`;
+  }
+  const timeSpan = document.getElementById('time');
+  if(timeLeft !== null){
+    timeSpan.innerText = formatTime(timeLeft);
+    const interval = setInterval(()=> {
+      timeLeft -= 1;
+      if(timeLeft <= 0){
+        clearInterval(interval);
+        timeSpan.innerText = "0:00";
+        // auto-submit the form when time up
+        document.getElementById('exam-form').submit();
+      } else {
+        timeSpan.innerText = formatTime(timeLeft);
+      }
+    }, 1000);
+  }
+</script>
+{% endif %}
+{% endblock %}

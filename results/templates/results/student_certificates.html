@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <h2>My Certificates</h2>
+
+    {% if certificates %}
+        <ul class="list-group">
+            {% for result in certificates %}
+                <li class="list-group-item">
+                    <strong>{{ result.course.title }}</strong> — {{ result.grade }}
+                    <a href="{{ result.certificate_file.url }}" class="btn btn-success btn-sm float-end">
+                        Download
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no awarded certificates yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

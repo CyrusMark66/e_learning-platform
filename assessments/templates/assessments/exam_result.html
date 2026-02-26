@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Exam Completed: {{ exam.title }}</h2>
+
+<p>You scored: <strong>{{ marks_obtained }}</strong> out of <strong>{{ total_marks }}</strong> marks ✅</p>
+
+<a href="{% url 'student_exams' %}" class="btn btn-primary mt-3">Back to Exams</a>
+
+{% endblock %}

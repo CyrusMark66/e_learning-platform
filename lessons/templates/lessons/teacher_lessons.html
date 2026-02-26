@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>Your Lessons</h2>
+    <a href="{% url 'add_lesson' %}" class="btn btn-primary mt-2">Add Lesson</a>
+    <a href="{% url 'add_material' %}" class="btn btn-success mt-2">Add Material</a>
+    <a href="{% url 'add_announcement' %}" class="btn btn-info mt-2">Add Announcement</a>
+    <hr>
+    {% if lessons %}
+        <ul class="list-group">
+            {% for lesson in lessons %}
+                <li class="list-group-item">
+                    <strong>Week {{ lesson.week_number }}:</strong> {{ lesson.title }}<br>
+                    {{ lesson.description }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No lessons yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

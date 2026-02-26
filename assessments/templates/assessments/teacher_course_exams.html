@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Exams for {{ course.title }}</h2>
+<a href="{% url 'create_exam' course.id %}" class="btn btn-success mb-3">+ Create Exam</a>
+<ul>
+  {% for exam in exams %}
+    <li>
+      <strong>{{ exam.title }}</strong> - {{ exam.exam_type }} - Duration: {{ exam.duration_minutes }} min
+      {% if exam.start_time %} — Starts: {{ exam.start_time }} {% endif %}
+      <a href="{% url 'add_questions' exam.id %}">Add Questions</a> |
+      <a href="{% url 'view_submissions' exam.id %}">View Submissions</a>
+    </li>
+  {% empty %}
+    <li>No exams yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

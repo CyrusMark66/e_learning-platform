@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Available Courses{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+
+    <h2 class="mb-4">📘 Available Courses</h2>
+
+    {% if courses %}
+        <div class="row">
+            {% for course in courses %}
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ course.title }}</h5>
+                            <p class="card-text">{{ course.description }}</p>
+                            <p>
+                                <strong>Language:</strong> {{ course.language.name }}<br>
+                                <strong>Teacher:</strong> {{ course.teacher.profile.name|default:course.teacher.username }}<br>
+                                <strong>Level:</strong> {{ course.get_level_display }}<br>
+                                <strong>Duration:</strong> {{ course.duration }} weeks<br>
+                                <strong>Price:</strong> ${{ course.price }}
+                            </p>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="{% url 'initialize_payment' course.id %}" class="btn btn-primary">Pay & Enroll</a>
+
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted">No courses available at the moment.</p>
+    {% endif %}
+
+    <!-- Footer -->
+    <footer class="text-center text-muted mt-5">
+        &copy; 2025 E-Learning Platform | Built with Django
+    </footer>
+
+</div>
+{% endblock %}

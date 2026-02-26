@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2>{{ course.title }} Lessons</h2>
+    {% for lesson in lessons %}
+        <div class="card mb-4">
+            <div class="card-header">
+                Week {{ lesson.week_number }} - {{ lesson.title }}
+            </div>
+            <div class="card-body">
+                <p>{{ lesson.description }}</p>
+
+                <h5>Materials:</h5>
+                {% for material in lesson.materials.all %}
+                    <p>
+                        {% if material.file %}
+                            <a href="{{ material.file.url }}" target="_blank">{{ material.title }}</a>
+                        {% elif material.external_link %}
+                            <a href="{{ material.external_link }}" target="_blank">{{ material.title }}</a>
+                        {% else %}
+                            {{ material.title }}
+                        {% endif %}
+                    </p>
+                {% empty %}
+                    <p>No materials yet.</p>
+                {% endfor %}
+
+                <h5>Announcements:</h5>
+                {% for announcement in lesson.announcements.all %}
+                    <div class="alert alert-info mt-2">
+                        <strong>{{ announcement.title }}</strong> - {{ announcement.content }}
+                    </div>
+                {% empty %}
+                    <p>No announcements yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
